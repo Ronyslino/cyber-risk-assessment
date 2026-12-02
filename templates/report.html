@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<div class="row"><h1>Cybersecurity Assessment Report</h1><span class="sp"></span>{% if not standalone %}<a class="btn" href="/report.html">Download HTML</a>{% endif %}</div>
+<p class="sub">{{ r.company }} · {{ r.date }} · prepared with cyber-risk-assessment</p>
+<div class="card"><h2>1. Executive summary</h2><p>The assessment covered <b>{{ r.assets|length }} assets</b> and produced <b>{{ r.findings|length }} findings</b>:
+{{ r.ratings['critical'] }} critical, {{ r.ratings['high'] }} high, {{ r.ratings['medium'] }} medium and {{ r.ratings['low'] }} low. Overall security posture: <b>{{ r.posture }}/100</b>.</p>
+<p>Priority actions in the next 30 days:</p><ol>{% for f in r.findings if f.rating=='critical' %}<li><b>{{ f.asset_name }}</b>: {{ f.fix }}</li>{% endfor %}</ol></div>
+<div class="grid g2" style="margin-top:14px"><div class="card"><h2>2. Risk heat map</h2>{% include "_heat.html" %}</div>
+<div class="card"><h2>3. Method</h2><p class="muted">Each asset in the inventory is checked against 13 controls (patching, end-of-life software, MFA, backups, exposed services, TLS, HTTP headers, disk encryption, endpoint protection).
+Risk = likelihood (1–5, from the control and the exposure) × impact (1–5, the asset’s business criticality). Ratings: ≥20 critical, ≥12 high, ≥6 medium.</p></div></div>
+<div class="card" style="margin-top:14px"><h2>4. Remediation plan</h2><table><tr><th>#</th><th>Risk</th><th>Asset</th><th>Action</th><th>Due</th></tr>
+{% for f in r.findings %}<tr><td>{{ loop.index }}</td><td><span class="tag sev-{{f.rating}}">{{f.rating}}</span></td><td>{{f.asset_name}}</td><td>{{f.fix}} <span class="muted">({{f.title}})</span></td><td>{{ '7 days' if f.rating=='critical' else '30 days' if f.rating=='high' else '90 days' }}</td></tr>{% endfor %}</table></div>{% endblock %}

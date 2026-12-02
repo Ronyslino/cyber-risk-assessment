@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Risk Assessment</title>{% if standalone %}<style>{% include "inline.css" ignore missing %}</style>{% else %}<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">{% endif %}
+<style>.heat{display:grid;grid-template-columns:28px repeat(5,1fr);gap:4px;font:600 12px var(--mono)}.heat div{aspect-ratio:1.6;border-radius:7px;display:grid;place-items:center}.heat .lab{color:var(--muted);aspect-ratio:auto}
+.posture{font-size:56px;font-weight:800;line-height:1}</style></head><body>
+<header class="top"><span class="logo">RA</span><div><b>Cyber Risk Assessment</b><br><small>inventory · checks · risk report</small></div>
+{% if not standalone %}<nav><a href="/" class="{{ 'on' if page=='dash' }}">Dashboard</a><a href="/assets" class="{{ 'on' if page=='assets' }}">Assets</a><a href="/findings" class="{{ 'on' if page=='findings' }}">Findings</a><a href="/report" class="{{ 'on' if page=='report' }}">Report</a><a href="/scan" class="{{ 'on' if page=='scan' }}">Live check</a></nav>{% endif %}</header>
+<main>{% block body %}{% endblock %}</main><footer class="ft">Educational project · Ronys Lino Madeira</footer></body></html>

@@ -1,0 +1,12 @@
+# Sample inventory of a fictional 40-person company ("Acme Logistics"). Replace with your own.
+company: Acme Logistics (sample)
+assessment_date: 2026-12-01
+assets:
+  - {id: A01, name: Website, type: web-app, owner: Marketing, criticality: 3, data: public, exposure: internet, os: Ubuntu 22.04, last_patch: 2026-11-20, mfa_admin: true, backup: true, ports: [80, 443], tls_expiry: 2027-03-01, headers: {hsts: true, csp: false, xfo: true}}
+  - {id: A02, name: Customer portal, type: web-app, owner: Operations, criticality: 5, data: personal, exposure: internet, os: Ubuntu 20.04, last_patch: 2026-07-02, mfa_admin: false, backup: true, ports: [443, 22], tls_expiry: 2026-12-20, headers: {hsts: false, csp: false, xfo: false}}
+  - {id: A03, name: Mail (Microsoft 365), type: saas, owner: IT, criticality: 4, data: confidential, exposure: internet, mfa_admin: true, mfa_users: 0.62, backup: false}
+  - {id: A04, name: File server, type: server, owner: IT, criticality: 4, data: confidential, exposure: internal, os: Windows Server 2012 R2, last_patch: 2025-10-14, mfa_admin: false, backup: true, ports: [445, 3389]}
+  - {id: A05, name: ERP database, type: database, owner: Finance, criticality: 5, data: financial, exposure: internal, os: Windows Server 2019, last_patch: 2026-11-10, mfa_admin: true, backup: true, backup_tested: false, ports: [1433]}
+  - {id: A06, name: VPN gateway, type: network, owner: IT, criticality: 5, data: none, exposure: internet, os: FortiOS 7.0.12, last_patch: 2026-05-30, mfa_admin: true, mfa_users: 1.0, backup: true, ports: [443, 10443]}
+  - {id: A07, name: Finance laptops (8), type: endpoint, owner: Finance, criticality: 3, data: financial, exposure: internal, os: Windows 11, last_patch: 2026-11-28, mfa_admin: true, backup: false, disk_encryption: false, edr: false}
+  - {id: A08, name: Backup NAS, type: storage, owner: IT, criticality: 4, data: confidential, exposure: internal, os: DSM 7.1, last_patch: 2026-02-11, mfa_admin: false, backup: true, offline_copy: false, ports: [5000, 5001, 22]}

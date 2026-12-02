@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<div class="banner">Sample data: fictional company “{{ r.company }}”. Edit <span class="mono">data/assets.yaml</span> to assess your own inventory.</div>
+<h1>Risk dashboard</h1><p class="sub">{{ r.company }} · assessment date {{ r.date }} · {{ r.assets|length }} assets</p>
+<div class="grid g4">
+<div class="card kpi"><small>Security posture</small><b class="{{ 'bad' if r.posture<50 else 'warn' if r.posture<75 else 'ok' }}" style="font-size:44px">{{ r.posture }}<span style="font-size:16px"> /100</span></b><span>higher is better</span></div>
+<div class="card kpi"><small>Findings</small><b>{{ r.findings|length }}</b><span>{% for k in ['critical','high','medium','low'] %}{% if r.ratings[k] %}{{ r.ratings[k] }} {{k}} {% endif %}{% endfor %}</span></div>
+<div class="card kpi"><small>Critical risks</small><b class="bad">{{ r.ratings['critical'] }}</b><span>fix first</span></div>
+<div class="card kpi"><small>Most exposed asset</small><b style="font-size:18px">{% set top=r.per_asset|dictsort(by='value')|last %}{{ (r.assets|selectattr('id','equalto',top[0])|first).name }}</b><span>risk points {{ top[1] }}</span></div></div>
+<div class="grid g2" style="margin-top:14px"><div class="card"><h2>Risk heat map</h2>{% include "_heat.html" %}</div>
+<div class="card"><h2>Top 6 risks</h2><table>{% for f in r.findings[:6] %}<tr><td><span class="tag sev-{{f.rating}}">{{ f.score }}</span></td><td><b>{{ f.asset_name }}</b><br><span class="muted">{{ f.title }}</span></td></tr>{% endfor %}</table></div></div>
+<div class="card" style="margin-top:14px"><h2>Risk by asset</h2><table>{% for a in r.assets %}{% set v=r.per_asset[a.id] %}<tr><td style="width:220px">{{ a.name }}</td><td><div class="bar"><i style="width:{{ [v*2,100]|min }}%"></i></div></td><td class="mono" style="width:60px">{{ v }}</td></tr>{% endfor %}</table></div>{% endblock %}

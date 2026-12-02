@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h1>Findings</h1><p class="sub">Risk = likelihood × impact (1–25). Sorted by risk.</p>
+<div class="card"><table><tr><th>Risk</th><th>Asset</th><th>Finding</th><th>L</th><th>I</th><th>Evidence</th><th>Recommended fix</th></tr>
+{% for f in r.findings %}<tr><td><span class="tag sev-{{f.rating}}">{{f.score}} · {{f.rating}}</span></td><td>{{f.asset_name}}</td><td><span class="mono muted">{{f.check}}</span> {{f.title}}</td><td>{{f.likelihood}}</td><td>{{f.impact}}</td><td class="mono muted">{{f.evidence}}</td><td>{{f.fix}}</td></tr>{% endfor %}</table></div>{% endblock %}

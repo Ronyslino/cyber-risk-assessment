@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1>Live check</h1><p class="sub">TCP port check and TLS expiry for a host. <b>Only test systems you own or are authorised to test.</b></p>
+<form class="card row" method="get"><label>Host<input name="host" value="{{ host }}"></label><input type="hidden" name="go" value="1"><button class="btn" style="align-self:end">Run check</button></form>
+{% if res %}<div class="grid g2" style="margin-top:14px"><div class="card"><h2>Open ports</h2>{% if res.ports %}{% for p in res.ports %}<span class="tag">{{p}}</span> {% endfor %}{% else %}<p class="ok">No common port open.</p>{% endif %}</div>
+<div class="card"><h2>TLS certificate</h2><p>{% if res.tls is none %}<span class="muted">No TLS on port 443.</span>{% else %}{{ res.tls }} days left{% endif %}</p></div></div>{% endif %}{% endblock %}
